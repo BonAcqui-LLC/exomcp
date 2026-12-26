@@ -410,9 +410,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // www redirect
+    // Canonical host: www must 301 to apex. Requires assets.run_worker_first so HTML is not served first.
     if (url.hostname === "www.exomcp.com") {
-      return Response.redirect(`https://exomcp.com${url.pathname}${url.search}${url.hash}`, 301);
+      return Response.redirect(`https://exomcp.com${url.pathname}${url.search}`, 301);
     }
 
     // CORS preflight
